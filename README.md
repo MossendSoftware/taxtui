@@ -1,4 +1,4 @@
-# tax-tui
+# TaxTUI
 
 A terminal-based financial dashboard for UK limited companies. Built in Rust with [Ratatui](https://ratatui.rs/).
 
@@ -87,3 +87,56 @@ taxtui run path/to/export.csv
 - Corporation tax: 19% on profits ≤ £50k, 26.5% marginal on £50k–£250k, 25% above £250k
 - Completed VAT quarters are assumed fully paid
 - Corp tax year ends 31 March
+
+## Contributing
+
+### Prerequisites
+
+- Rust (stable toolchain) — install via [rustup](https://rustup.rs/)
+- A Monzo business account CSV export, or use the sample at `data/ledger.csv`
+
+### Running locally
+
+```bash
+# Run against the sample ledger
+make run
+
+# Run against your own CSV
+make run CSV=path/to/export.csv
+```
+
+### Project structure
+
+```
+src/
+  main.rs          # CLI entry point (clap)
+  app.rs           # App state and tab logic
+  ui.rs            # Top-level Ratatui layout
+  event.rs         # Input event loop
+  data/
+    ledger.rs      # CSV parsing and ledger loading
+    transaction.rs # Transaction types and classification
+    config.rs      # config.toml and forecast.toml parsing
+    forecast.rs    # Forecast calculations
+    vat.rs         # VAT quarter aggregation
+  editor/
+    app.rs         # Config editor state
+    ui.rs          # Config editor layout
+    event.rs       # Config editor input handling
+```
+
+### Tests
+
+```bash
+cargo test
+```
+
+Tests live alongside their modules. The main coverage is in `src/data/transaction.rs` — transaction parsing and classification logic.
+
+### Adding a new transaction type
+
+Transaction classification lives in `src/data/transaction.rs`. Add a new variant to `IncomeKind` or `ExpenseKind`, update the `classify_*` functions, and add a corresponding test case.
+
+### Code style
+
+Standard `rustfmt` formatting — run `cargo fmt` before committing. Lint with `cargo clippy`.
