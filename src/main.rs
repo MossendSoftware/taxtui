@@ -39,7 +39,11 @@ enum Commands {
         ledger: PathBuf,
     },
     /// Open the config and forecast editor
-    Config,
+    Config {
+        /// Override the data directory (default: ~/.local/share/taxtui)
+        #[arg(long)]
+        data_dir: Option<PathBuf>,
+    },
 }
 
 fn app_data_dir() -> PathBuf {
@@ -66,9 +70,9 @@ fn main() -> Result<()> {
             println!("Ledger set to {}", dest.display());
             return Ok(());
         }
-        Some(Commands::Config) => {
-            let data_dir = app_data_dir();
-            editor::run(data_dir.join("config.toml"), data_dir.join("forecast.toml"))
+        Some(Commands::Config { data_dir }) => {
+            let dir = data_dir.unwrap_or_else(app_data_dir);
+            editor::run(dir.join("config.toml"), dir.join("forecast.toml"))
         }
         cmd => {
             let path = match cmd {

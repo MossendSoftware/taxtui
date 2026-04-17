@@ -14,6 +14,32 @@ Parses Monzo business account CSV exports and displays income, expenses, VAT, an
 ╰─────────────────────────────────────────────────────────────────────────────╯
 ```
 
+## Screenshots
+
+**Dashboard** — income/expense summary, YTD P&L, and full-year forecast
+
+![Dashboard](data/demo/1.png)
+
+**Expenses** — outgoings grouped by payee with type classification
+
+![Expenses](data/demo/2.png)
+
+**VAT** — quarter-by-quarter VAT breakdown with paid/outstanding status
+
+![VAT](data/demo/3.png)
+
+**Forecast** — projected P&L for the current and next tax year, plus next VAT bill estimate
+
+![Forecast](data/demo/4.png)
+
+**Config editor** — set business name, directors, internal payees, and VAT stagger group
+
+![Config editor](data/demo/5.png)
+
+**Forecast editor** — add, edit, and delete projected revenue and expense adjustments
+
+![Forecast editor](data/demo/6.png)
+
 ## Install
 
 ```bash
@@ -140,3 +166,9 @@ Transaction classification lives in `src/data/transaction.rs`. Add a new variant
 ### Code style
 
 Standard `rustfmt` formatting — run `cargo fmt` before committing. Lint with `cargo clippy`.
+
+### Creating a PR
+
+1. Create a branch off master `$USERNAME-what-the-change-is`
+2. Make changes on the branch
+3. Submit a PR to master

@@ -1,0 +1,101 @@
+# Forecast adjustments — projected revenue/expenses not yet in the ledger.
+#
+# type:         "revenue" or "expense"
+# amount:       gross amount in GBP (inc VAT if includes_vat = true)
+# includes_vat: true if the amount already includes 20% VAT
+# quarter_end:  last day of the VAT quarter this falls in (YYYY-MM-DD)
+# tax_year:     corp tax year, e.g. "2025-2026" or "2026-2027"
+
+# --- Remaining Q4 invoices (Jan–Apr 2026 VAT quarter) ---
+
+[[adjustments]]
+description = "Vertex Systems — Feb invoice (projected)"
+amount = 14400.00
+includes_vat = true
+type = "revenue"
+quarter_end = "2026-04-30"
+tax_year = "2025-2026"
+
+[[adjustments]]
+description = "Vertex Systems — Mar invoice (projected)"
+amount = 14400.00
+includes_vat = true
+type = "revenue"
+quarter_end = "2026-04-30"
+tax_year = "2025-2026"
+
+[[adjustments]]
+description = "Blue Ridge Consulting — Q4 retainer (projected)"
+amount = 7200.00
+includes_vat = true
+type = "revenue"
+quarter_end = "2026-04-30"
+tax_year = "2025-2026"
+
+# --- Remaining Q4 expenses ---
+
+[[adjustments]]
+description = "Feb–Mar wages (both directors)"
+amount = 4105.60
+includes_vat = false
+type = "expense"
+quarter_end = "2026-04-30"
+tax_year = "2025-2026"
+
+[[adjustments]]
+description = "AWS hosting — Feb & Mar"
+amount = 480.00
+includes_vat = true
+type = "expense"
+quarter_end = "2026-04-30"
+tax_year = "2025-2026"
+
+[[adjustments]]
+description = "Office rent — Feb & Mar"
+amount = 2400.00
+includes_vat = false
+type = "expense"
+quarter_end = "2026-04-30"
+tax_year = "2025-2026"
+
+[[adjustments]]
+description = "Year-end accountancy fee"
+amount = 1800.00
+includes_vat = true
+type = "expense"
+quarter_end = "2026-04-30"
+tax_year = "2025-2026"
+
+# --- Next financial year projections (2026-2027) ---
+
+[[adjustments]]
+description = "Vertex Systems — Q1 2026-27 (3 months)"
+amount = 43200.00
+includes_vat = true
+type = "revenue"
+quarter_end = "2026-07-31"
+tax_year = "2026-2027"
+
+[[adjustments]]
+description = "Meridian Tech Group — new contract Q1"
+amount = 18000.00
+includes_vat = true
+type = "revenue"
+quarter_end = "2026-07-31"
+tax_year = "2026-2027"
+
+[[adjustments]]
+description = "Q1 wages (both directors, 3 months)"
+amount = 6158.40
+includes_vat = false
+type = "expense"
+quarter_end = "2026-07-31"
+tax_year = "2026-2027"
+
+[[adjustments]]
+description = "New laptop (Sarah Chen)"
+amount = 1800.00
+includes_vat = true
+type = "expense"
+quarter_end = "2026-07-31"
+tax_year = "2026-2027"

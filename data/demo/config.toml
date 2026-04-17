@@ -1,0 +1,15 @@
+# tax-tui configuration — demo data for website screenshots / walkthrough.
+
+business_name = "Apex Digital Solutions Ltd"
+
+directors = [
+    "James Hartley",
+    "Sarah Chen"
+]
+
+internal_payees = [
+    # "Apex Holdings Ltd",
+]
+
+# VAT quarters: Jan / Apr / Jul / Oct
+vat_quarter_end_months = [1, 4, 7, 10]
