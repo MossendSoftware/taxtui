@@ -1,0 +1,29 @@
+# tax-tui configuration — copy this file to config.toml and edit it.
+# config.toml is gitignored; this example file is safe to commit.
+
+# Your business name, shown in the TUI title bar.
+business_name = "Acme Ltd"
+
+# Names of directors / shareholders.
+# Incoming transfers from these names are classified as director loans
+# (not client revenue). Outgoing transfers are split into wages, dividends,
+# or loan repayments based on the Monzo transaction category and notes.
+directors = [
+    "Alice Smith",
+    "Bob Jones",
+]
+
+# Payee names to exclude from the ledger entirely.
+# Useful for holding companies or investment vehicles whose transfers
+# appear in your bank feed but are internal money movements.
+internal_payees = [
+    # "Acme Holdings Ltd",
+]
+
+# Month numbers when your VAT quarters end.
+# HMRC assigns one of three stagger groups — uncomment the one that matches
+# your VAT registration certificate.
+#
+vat_quarter_end_months = [1, 4, 7, 10]   # Jan / Apr / Jul / Oct (default)
+# vat_quarter_end_months = [2, 5, 8, 11] # Feb / May / Aug / Nov
+# vat_quarter_end_months = [3, 6, 9, 12] # Mar / Jun / Sep / Dec

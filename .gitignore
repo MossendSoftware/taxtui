@@ -1,0 +1,12 @@
+/target
+.claude/
+
+# Financial data — do not commit
+data/*.csv
+
+# Business config contains director names and internal payee lists.
+# Copy data/config.toml.example → data/config.toml and fill it in.
+data/config.toml
+
+# Generated reports and working documents
+data/*.md

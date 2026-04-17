@@ -1,0 +1,26 @@
+# Forecast adjustments — projected revenue/expenses not yet in the ledger.
+# These are added on top of actuals in the Forecast tab.
+#
+# type:        "revenue" or "expense"
+# amount:      gross amount in GBP (inc VAT if includes_vat = true)
+# includes_vat: set true if the amount already includes 20% VAT
+# quarter_end: last day of the VAT quarter this falls in (YYYY-MM-DD)
+# tax_year:    corp tax year ending 31 Mar, e.g. "2025-2026" or "2026-2027"
+#
+# Delete these examples and add your own projections.
+
+[[adjustments]]
+description = "Q1 client invoices"
+amount = 24000.00
+includes_vat = true
+type = "revenue"
+quarter_end = "2026-04-30"
+tax_year = "2025-2026"
+
+[[adjustments]]
+description = "Q1 contractor cost"
+amount = 6000.00
+includes_vat = false
+type = "expense"
+quarter_end = "2026-04-30"
+tax_year = "2025-2026"
