@@ -14,8 +14,6 @@ Parses Monzo business account CSV exports and displays income, expenses, VAT, an
 ╰─────────────────────────────────────────────────────────────────────────────╯
 ```
 
-## Screenshots
-
 **Dashboard** — income/expense summary, YTD P&L, and full-year forecast
 
 ![Dashboard](data/demo/1.png)
